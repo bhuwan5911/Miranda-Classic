@@ -1,0 +1,610 @@
+/* ADD THIS FONT-FACE RULE for the 'canopee' font */
+@font-face {
+    font-family: canopee;
+    src: url(./canopee.ttf);
+}
+
+@font-face {
+    font-family: domain;
+    src: url(./domain.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden; /* Ensure no horizontal scroll */
+}
+
+#main {
+    background-color: #222;
+    /* This overflow is important to ensure locomotive scroll works correctly without parent interfering */
+    overflow: hidden; 
+}
+
+#page1 {
+    /* FIXED: Adjusted height to ensure it fits and accounts for navbar/padding */
+    /* Using calc for more robust height that takes padding into account */
+    min-height: 100vh; /* Changed from fixed 100vh to min-height */
+    width: 100%;
+    background-color: #C4BCB3;
+    position: relative;
+    overflow: hidden; /* Keep hidden to manage child overflows */
+    padding-bottom: 50px; /* Added some padding to ensure space below elems */
+}
+
+#nav {
+    height: 110px;
+    width: 100%;
+    display: flex;
+    padding: 0 30px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #222;
+}
+
+#nav img {
+    height: 29px;
+    /* width: 30%; - Removed fixed width to allow logo to size itself */
+    max-width: 100%; /* Ensure logo is responsive */
+}
+
+#nav h5 {
+    font-size: 20px;
+    font-weight: 100;
+    width: 30%;
+    white-space: nowrap; /* Prevent text wrapping for city name */
+}
+
+#nav i {
+    width: 30%;
+    text-align: right;
+}
+
+#elems {
+    /* Removed fixed height to allow content to dictate height */
+    /* height: 430px; */ 
+    display: flex;
+    align-items: flex-start; /* Align items to the top for better stacking */
+    justify-content: space-between;
+    padding: 40px 60px;
+    gap: 30px; /* Added gap for spacing between columns */
+    flex-wrap: wrap; /* Allow elements to wrap on smaller screens if needed */
+}
+
+#elem1, #elem2, #elem3 {
+    width: calc(33.33% - 20px); /* Adjusted width to account for gap */
+    /* Removed fixed height here as well */
+    /* height: 100%; */
+    display: flex; /* Make them flex containers for consistent vertical alignment */
+    flex-direction: column;
+}
+
+/* Specific styles for elem1/elem3 for consistent height */
+#elem1 #image-div,
+#elem3 #image-div {
+    height: 250px; /* Set a consistent height for image divs */
+    width: 100%;
+    overflow: hidden;
+}
+
+#image-div img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    transition: all ease 0.5s;
+}
+
+#image-div:hover img {
+    scale: 1.1;
+}
+
+#elem1 h4, #elem3 h4 {
+    font-size: 24px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-family: canopee;
+}
+
+#elem1 h4 span, #elem3 h4 span {
+    background-color: #B43B12;
+    color: #C4BCB3;
+    font-weight: 100;
+    font-size: 18px;
+    padding: 4px;
+    margin-left: 10px;
+    border-radius: 5px;
+    white-space: nowrap; /* Prevent "NEW" from wrapping */
+}
+
+#elem1 p, #elem3 p {
+    font-size: 23px;
+    font-family: domain;
+    font-weight: 100;
+    color: #656565;
+    line-height: 1.4; /* Added line-height for readability and to prevent overlap */
+}
+
+#elem2 {
+    border-right: 2px solid #acacac;
+    padding: 20px 60px;
+    text-align: center;
+    border-left: 2px solid #a5a5a5;
+    display: flex; /* Make flex container */
+    flex-direction: column; /* Stack children vertically */
+    justify-content: space-between; /* Distribute space */
+    min-height: 400px; /* Ensure a minimum height for elem2 content to breathe */
+}
+
+#elem2 h2 {
+    font-family: canopee;
+    font-size: 75px;
+    font-weight: 100;
+    line-height: 1; /* Ensure tight line-height for large text */
+}
+
+#elem2 h3 {
+    font-family: domain;
+    font-size: 50px;
+    color: #2f2f2f;
+    font-weight: 100;
+    margin: 20px 0;
+    line-height: 1.2; /* Adjust line-height to prevent overlap in h3 */
+}
+
+#elem2 h6 {
+    font-family: domain;
+    font-size: 20px;
+    color: #2f2f2f;
+    font-weight: 100;
+    margin-top: auto; /* Push to bottom */
+}
+
+#page1 h1 {
+    font-size: clamp(200px, 40vw, 700px); /* RESPONSIVE FONT SIZE: Adjusts with viewport width */
+    letter-spacing: -1.5vw; /* Responsive letter spacing */
+    font-weight: 100;
+    font-family: canopee;
+    background-color: #1C1C19;
+    color: #C4BCB3;
+    line-height: clamp(180px, 35vw, 600px); /* Responsive line height */
+    width: 96%;
+    margin-left: 2%;
+    overflow: hidden;
+    text-align: center; /* Centered text */
+    padding: 20px 0; /* Added vertical padding */
+}
+
+#page2 {
+    /* Adjusted height to be flexible, not fixed */
+    min-height: 100vh; /* Changed to min-height */
+    width: 100%;
+    background-color: #C4BCB3;
+    display: flex;
+    align-items: flex-start; /* Align items to the top */
+    justify-content: space-between;
+    padding: 90px 40px;
+    gap: 40px; /* Added gap */
+    flex-wrap: wrap; /* Allow wrapping */
+}
+
+#page2-left {
+    min-height: 100%; /* Ensure it takes full height */
+    padding-right: 50px;
+    width: 35%; /* Consider making this responsive with media queries for smaller screens */
+    border-right: 1px solid #4b4b4b;
+    display: flex; /* Flex container for proper content distribution */
+    flex-direction: column;
+}
+
+#page2-left h2 {
+    font-size: clamp(80px, 8vw, 150px); /* Responsive font size */
+    font-family: canopee;
+    line-height: 1; /* Tight line height for large text */
+    font-weight: 100;
+    margin-bottom: 20px; /* Added margin */
+}
+
+#page2-left h2 span {
+    font-size: clamp(120px, 12vw, 210px); /* Responsive font size */
+    font-weight: 900;
+}
+
+#page2-left img {
+    height: auto; /* Auto height to maintain aspect ratio */
+    max-height: 50vh; /* Max height for the image */
+    width: 100%;
+    object-fit: cover;
+    margin-bottom: 20px; /* Added margin */
+}
+
+#page2-left p {
+    font-size: 34px;
+    font-family: domain;
+    color: #2f2f2f;
+    margin-top: 20px;
+    line-height: 1.4; /* Improve readability */
+}
+
+#page2-right {
+    min-height: 100%; /* Ensure it takes full height */
+    width: 60%; /* Adjusted width */
+    padding: 0 60px;
+    display: flex; /* Flex container for proper content distribution */
+    flex-direction: column;
+    justify-content: space-between; /* Distribute content vertically */
+}
+
+#page2-right img {
+    height: auto; /* Auto height to maintain aspect ratio */
+    max-height: 60vh; /* Max height for the image */
+    object-fit: cover;
+    width: 100%;
+    margin-bottom: 30px; /* Added margin */
+}
+
+#page2-right h1 {
+    font-family: canopee;
+    font-size: clamp(80px, 8vw, 140px); /* Responsive font size */
+    font-weight: 100;
+    letter-spacing: -1px;
+    line-height: 1.1; /* Adjusted line height */
+}
+
+#page3 {
+    padding-bottom: 100px;
+    position: relative;
+    background-color: #C4BCB3;
+    min-height: 80vh; /* Ensure enough height for content */
+    display: flex; /* Use flexbox to align h1 and img better */
+    flex-direction: column; /* Stack items */
+    align-items: flex-start; /* Align H1 to the left */
+    justify-content: center; /* Center content vertically */
+    padding-top: 50px; /* Add some top padding */
+}
+
+#page3 h1 {
+    font-size: clamp(200px, 40vw, 550px); /* RESPONSIVE FONT SIZE */
+    font-weight: 100;
+    letter-spacing: -1.5vw; /* Responsive letter spacing */
+    background-color: #1C1C19;
+    width: fit-content;
+    color: #C4BCB3;
+    margin-left: 2%;
+    padding: 0 20px;
+    line-height: clamp(180px, 35vw, 500px); /* Responsive line height */
+    font-family: canopee;
+    z-index: 1; /* Ensure H1 is above the image if they overlap */
+}
+
+#page3 img {
+    height: clamp(200px, 35vw, 450px); /* RESPONSIVE IMAGE HEIGHT */
+    position: absolute;
+    top: 50%; /* Position relative to vertical center */
+    right: 3%;
+    transform: translateY(-50%); /* Adjust to truly center vertically */
+    z-index: 2; /* Ensure image is above H1 for the desired effect */
+}
+
+#page4 {
+    min-height: 100vh; /* Changed to min-height */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #C4BCB3;
+    padding: 80px 60px; /* Apply padding to the parent */
+    flex-wrap: wrap; /* Allow wrapping */
+    gap: 40px; /* Spacing between columns */
+}
+
+#page4-left {
+    width: calc(65% - 20px); /* Adjusted width for gap */
+    min-height: 100%; /* Ensure it takes full height */
+    /* Removed padding from here as it's on parent */
+    /* padding: 80px 60px; */ 
+    display: flex; /* Ensure image behaves correctly */
+    align-items: center; /* Center image vertically */
+}
+
+#page4-left img {
+    height: auto; /* Auto height for responsiveness */
+    max-height: 80vh; /* Max height for image */
+    width: 100%;
+    object-fit: cover;
+}
+
+#page4-right {
+    width: calc(35% - 20px); /* Adjusted width for gap */
+    min-height: 100%; /* Ensure it takes full height */
+    /* Removed padding from here as it's on parent */
+    /* padding: 80px 60px; */ 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px; /* Added gap between paragraph and 'anda' div */
+}
+
+#page4-right p {
+    font-size: 34px;
+    font-family: domain;
+    font-weight: 100;
+    color: #2f2f2f;
+    line-height: 1.4; /* Increased line-height for better readability */
+    /* Removed fixed margin-bottom to let flexbox handle spacing */
+    /* margin-bottom: 150px; */ 
+}
+
+#page4-right #anda {
+    height: clamp(200px, 20vw, 260px); /* Responsive height for the circle */
+    background-color: #CAC1B6;
+    border: 1px solid #2f2f2fc6;
+    border-radius: 50%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    flex-shrink: 0; /* Prevent it from shrinking */
+    margin-top: auto; /* Push to the bottom of the column if content above is short */
+}
+
+#anda h1 {
+    font-size: clamp(60px, 6vw, 100px); /* Responsive font size */
+    font-weight: 100;
+    font-family: canopee;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(-26%);
+    transition: all ease 0.6s;
+}
+
+#anda img {
+    height: clamp(40px, 4vw, 60px); /* Responsive height for the arrow */
+    transition: all ease 0.6s;
+    transform: translateX(-120%);
+}
+
+#anda:hover img {
+    transform: translateX(76%);
+}
+
+#anda:hover h1 {
+    transform: translateX(100%);
+}
+
+#page5 {
+    padding: 25px 0;
+    width: 100%;
+    background-color: #C4BCB3;
+    border-top: 1px solid #2f2f2f;
+    border-bottom: 1px solid #2f2f2f;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+#page5::-webkit-scrollbar {
+    display: none;
+}
+
+#page5 h1 {
+    font-size: clamp(60px, 8vw, 100px); /* Responsive font size for scrolling text */
+    font-family: domain;
+    font-weight: 100;
+    display: inline-block;
+    animation-timing-function: linear;
+    margin-right: 30px;
+    animation-name: scroll;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+}
+
+#page5 h1 span {
+    font-family: canopee;
+    background-color: #1b1b1b;
+    color: #C4BCB3;
+    padding: 0 12px;
+}
+
+#page6 {
+    height: 100px;
+    width: 100%;
+    background-color: #C4BCB3;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-100% - 34px));
+    }
+}
+
+#page5:hover h1{
+    animation-play-state: paused;
+}
+
+/* --- Responsive Adjustments (Add these at the end of your CSS) --- */
+@media (max-width: 1200px) {
+    #page1 h1 {
+        font-size: clamp(150px, 25vw, 400px);
+        line-height: clamp(140px, 22vw, 350px);
+        letter-spacing: -1vw;
+    }
+    #page2-left h2 {
+        font-size: clamp(60px, 7vw, 100px);
+    }
+    #page2-left h2 span {
+        font-size: clamp(90px, 10vw, 150px);
+    }
+    #page2-right h1 {
+        font-size: clamp(60px, 7vw, 100px);
+    }
+    #page3 h1 {
+        font-size: clamp(150px, 25vw, 300px);
+        line-height: clamp(140px, 22vw, 280px);
+    }
+    #page3 img {
+        height: clamp(150px, 25vw, 300px);
+    }
+    #page4-right #anda {
+        height: clamp(180px, 18vw, 220px);
+    }
+    #anda h1 {
+        font-size: clamp(50px, 5vw, 80px);
+    }
+    #anda img {
+        height: clamp(30px, 3vw, 50px);
+    }
+}
+
+@media (max-width: 768px) {
+    #nav {
+        padding: 0 15px;
+    }
+    #nav h5 {
+        width: auto;
+        font-size: 16px;
+    }
+    #nav img {
+        height: 25px;
+        width: auto;
+    }
+    #nav i {
+        width: auto;
+        font-size: 24px;
+    }
+
+    #elems {
+        padding: 20px;
+        flex-direction: column; /* Stack elements vertically */
+        gap: 20px;
+    }
+    #elem1, #elem2, #elem3 {
+        width: 100%; /* Full width on small screens */
+        border-left: none; /* Remove borders for stacked layout */
+        border-right: none;
+        padding: 0;
+    }
+    #elem2 {
+        padding: 20px 0; /* Adjust padding for elem2 when stacked */
+        text-align: left; /* Align text left */
+        border-top: 1px solid #acacac; /* Add top border */
+        border-bottom: 1px solid #acacac; /* Add bottom border */
+    }
+    #elem2 h2, #elem2 h3 {
+        text-align: left; /* Ensure text alignment */
+    }
+    #page1 h1 {
+        font-size: clamp(80px, 18vw, 150px);
+        line-height: clamp(70px, 16vw, 140px);
+        letter-spacing: -0.5vw;
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    #page2 {
+        flex-direction: column; /* Stack content vertically */
+        padding: 40px 20px;
+        gap: 30px;
+    }
+    #page2-left, #page2-right {
+        width: 100%; /* Full width */
+        padding-right: 0;
+        border-right: none; /* Remove border */
+        padding: 0; /* Remove horizontal padding */
+    }
+    #page2-left img, #page2-right img {
+        max-height: 40vh; /* Adjust image height for smaller screens */
+    }
+    #page2-left h2, #page2-right h1 {
+        font-size: clamp(40px, 10vw, 80px);
+        line-height: 1.1;
+    }
+    #page2-left h2 span {
+        font-size: clamp(60px, 12vw, 120px);
+    }
+    #page2-left p, #page4-right p {
+        font-size: 24px;
+    }
+
+    #page3 {
+        padding-top: 30px;
+        padding-bottom: 50px;
+        min-height: 60vh;
+    }
+    #page3 h1 {
+        font-size: clamp(80px, 18vw, 150px);
+        line-height: clamp(70px, 16vw, 140px);
+        letter-spacing: -0.5vw;
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+    #page3 img {
+        height: clamp(100px, 20vw, 200px);
+        right: 50%;
+        transform: translate(50%, -50%); /* Center horizontally and vertically */
+    }
+
+    #page4 {
+        flex-direction: column; /* Stack columns vertically */
+        padding: 40px 20px;
+        gap: 30px;
+    }
+    #page4-left, #page4-right {
+        width: 100%; /* Full width */
+        padding: 0; /* Remove padding as it's on parent */
+    }
+    #page4-right #anda {
+        height: clamp(150px, 30vw, 200px); /* Smaller circle */
+    }
+    #anda h1 {
+        font-size: clamp(40px, 8vw, 60px);
+    }
+    #anda img {
+        height: clamp(25px, 5vw, 40px);
+    }
+
+    #page5 h1 {
+        font-size: clamp(40px, 8vw, 60px);
+    }
+}
+
+@media (max-width: 480px) {
+    #elems {
+        padding: 10px;
+    }
+    #elem1 p, #elem3 p, #page2-left p, #page4-right p {
+        font-size: 18px;
+    }
+    #page2-left h2 {
+        font-size: clamp(35px, 8vw, 60px);
+    }
+    #page2-left h2 span {
+        font-size: clamp(50px, 10vw, 90px);
+    }
+    #page2-right h1 {
+        font-size: clamp(35px, 8vw, 60px);
+    }
+    #page3 h1 {
+        font-size: clamp(60px, 15vw, 100px);
+        line-height: clamp(50px, 13vw, 90px);
+    }
+    #page5 h1 {
+        font-size: clamp(30px, 7vw, 45px);
+    }
+}
